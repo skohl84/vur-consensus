@@ -206,14 +206,49 @@ function study(id){
   h+=`<p class="note">AI extraction (proposal). Check numbers against the paper; the location column gives page and table.</p>`;
   return h;
 }
-function method(){return `<h1>How this was made</h1><div class="card"><ol>
-<li><b>Search.</b> Two PubMed search strategies, 911 unique records.</li>
-<li><b>Title and abstract screening.</b> Inclusive: expert votes in Rayyan decided, the AI assistant broke ties and rated records without votes. 406 records went to full text.</li>
-<li><b>Criteria and calibration.</b> Two experts rated full texts independently in two calibration rounds. After round 1 (kappa 0.20) the criteria were clarified; in round 2 agreement was good (kappa 0.78) and the AI matched the joint expert decision in 8 of 9 papers.</li>
-<li><b>Full-text triage.</b> The AI assessed all 369 full texts against the agreed criteria, with page and verbatim quote for every decision. Clear exclusions are final; borderline exclusions were checked in a second, focused AI pass. Anything that is not a clear inclusion is excluded but stays visible.</li>
-<li><b>Detailed extraction.</b> For the focus studies the AI extracted results per PICO question, groups with n, effects, risk of bias and reading notes. Every number has a source location.</li>
-<li><b>Orientation summaries.</b> One page per PICO question, written by the AI from the extracted data.</li></ol>
-<p>All AI output is a proposal for the experts. Terminology: "new scar" only where earlier imaging of that kidney was normal; otherwise "DMSA defect".</p><p class="muted">The methodology will be published in a separate paper.</p></div>`}
+function method(){return `<h1>How this was made</h1>
+<p class="muted">From a broad literature search to about 100 focus studies with extracted results, in six steps. People set the questions and the rules and made every decision of principle; the AI assistant (Claude) did the reading and extraction work and documented each step so that it can be checked.</p>
+<div class="flow" style="margin:16px 0">
+<div class="step"><b>911</b>records found</div><span class="arrow">&rarr;</span>
+<div class="step"><b>406</b>to full text</div><span class="arrow">&rarr;</span>
+<div class="step"><b>369</b>full texts read</div><span class="arrow">&rarr;</span>
+<div class="step"><b>148</b>primary studies in</div><span class="arrow">&rarr;</span>
+<div class="step"><b>96</b>focus studies</div><span class="arrow">&rarr;</span>
+<div class="step"><b>12</b>PICO summaries</div></div>
+
+<div class="card"><h3>1. Search: cast the net wide</h3>
+<p>Two complementary PubMed search strategies were built from the PICO questions of the consensus and merged, with duplicates removed: 911 unique records. Tanja Wlodkowski (ERKNet) ran the search, set up the screening in Rayyan and retrieved the full texts. The search was repeated after ten weeks to catch new publications.</p></div>
+
+<div class="card"><h3>2. Title and abstract screening: keep anything that might matter</h3>
+<p>Sixteen members of the expert group screened titles and abstracts in Rayyan (1,675 votes). At this stage the rule was to be generous: a record went on to full text if the experts voted for it or if the AI assistant, reading the same abstract, rated it as possibly relevant. Only records that were clearly off topic were dropped. 406 records went on to full text; 369 full texts were obtained.</p></div>
+
+<div class="card"><h3>3. Agree on the rules before the machine applies them</h3>
+<p>The decisive question was what exactly makes a full text eligible. Giovanni Montini and Enrico Vidal each rated the same set of full texts independently. Comparing their ratings showed where the criteria could be read in two ways, and in a joint call with Stefan Kohl they rewrote the criteria around a simple causal framework:</p>
+<div class="q"><div><b>Population:</b> infants and young children with primary high-grade VUR (grade III to V)</div><div><b>Management:</b> early vs late diagnosis, surgery or endoscopic injection, antibiotic prophylaxis or none</div><div><b>Intermediate outcome:</b> new or progressive kidney damage, recurrent febrile UTI, VUR persistence</div><div><b>Clinical outcome:</b> kidney function (eGFR), hypertension, proteinuria, CKD</div></div>
+<p>The group then settled the remaining questions one by one, mostly by mail: recurrent UTI counts only when febrile (Enrico, agreed by Giovanni); VUR persistence counts only when two management strategies are compared (proposed by Enrico, confirmed by Giovanni); loss of split renal function is treated like new scarring; "early" means antenatal or within the first year of life. In a second rating round the two experts agreed well (kappa 0.78), and the AI assistant matched their joint decision in 8 of 9 papers. Only then was the AI allowed to apply the criteria to the whole set.</p></div>
+
+<div class="card"><h3>4. Full-text triage: every decision with page and quote</h3>
+<p>The AI assistant read all 369 full texts against the agreed criteria. For every paper it recorded the decision, the reason, and the page and verbatim sentence it relied on; these quotes were checked automatically against the text of the PDF. Tables and figures were read from images of the pages, so that numbers shown only in a figure were not missed. Exclusions that were not clear cut received a second, focused check.</p>
+<p>Three rules kept the expert workload small and nothing out of sight: clear exclusions are final; anything that is not a clear inclusion is out but stays visible in the tables (safety net, see "All papers"); papers without an available full text are marked as not available. Reviews, meta-analyses and guidelines were set aside as a reference list and are not counted as evidence. Giovanni re-checked a sample of decisions. Result: 148 primary studies in, 33 reviews and guidelines as reference, 188 out.</p></div>
+
+<div class="card"><h3>5. Detailed extraction of the focus studies</h3>
+<p>Following Enrico's two-stage plan (first decide what is in, then extract in depth), the 96 priority A studies were extracted in detail for each PICO question: study design, number of children with grade III to V, the groups compared with their size, each result with its effect and time point, whether it applies to grade III to V specifically or is pooled across grades, risk of bias and a short reading note. Every number carries its location in the paper (page, table or figure). Papers that report the same cohort (for example the International Reflux Study, the Swedish Reflux Trial or RIVUR) are marked, so that one cohort is not counted as several studies. A uniform terminology is used: "new scar" only where earlier imaging of that kidney was normal, otherwise "DMSA defect", because a defect at diagnosis may be congenital.</p></div>
+
+<div class="card"><h3>6. Orientation summaries and this website</h3>
+<p>For each PICO question the AI assistant wrote a one-page summary of what the extracted data show and how solid they are, with numbered references. These summaries are an orientation for the subgroups, not recommendations. This website brings tables, summaries and sources together; every paper links to PubMed, the publisher and the PDF in the shared OneDrive folder.</p></div>
+
+<div class="card"><h3>Who did what</h3>
+<div class="kv">
+<div>Stefan Kohl</div><div>Coordination; set up the project and the AI work, decided the rules with the core group, checked the output</div>
+<div>Giovanni Montini, Enrico Vidal</div><div>Independent expert ratings in two calibration rounds; rewrote and refined the eligibility criteria; re-checks of individual decisions; Enrico proposed the two-stage approach and is checking the risk of bias ratings</div>
+<div>Michal Maternik</div><div>Core group review of the selection; raised the question of papers reporting the same cohort; proposal for the next steps with the subgroups</div>
+<div>Johan Van de Walle</div><div>Core group review of the selection</div>
+<div>Tanja Wlodkowski (ERKNet)</div><div>Literature search, Rayyan screening, full-text retrieval</div>
+<div>Expert group</div><div>Title and abstract screening (16 members)</div>
+<div>AI assistant (Claude)</div><div>Reading, triage and extraction of the full texts, risk of bias proposals, summaries, tables and this website; all documented and open to checking</div></div></div>
+
+<p class="note">All AI output is a proposal for the experts and the subgroups: check numbers against the paper before relying on them. The methodology will be described in a separate paper.</p>`}
+
 function route(){if(!D)return;const h=location.hash||'#/';setNav(h);let v;
   const m=h.match(/^#\/(\w+)\/?(.*)$/);const k=m?m[1]:'';const arg=m?decodeURIComponent(m[2]):'';
   if(k==='pico'&&arg)v=picoView(arg);else if(k==='pico')v=picoList();else if(k==='studies')v=studies();else if(k==='papers')v=papers();else if(k==='guidelines')v=guidelines();else if(k==='study')v=study(arg);else if(k==='method')v=method();else v=home();
