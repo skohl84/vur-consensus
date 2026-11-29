@@ -104,7 +104,8 @@ function prep(){
 }
 const short=id=>{const c=D.cit[id]||{};return `${esc(c.first_author||id)} ${esc(c.year||'')}`};
 const num=id=>id.slice(0,3);
-function links(id){const c=D.cit[id]||{};const out=[];if(c.pmid)out.push(`<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(c.pmid)}/" target="_blank" rel="noopener">PubMed</a>`);if(c.doi)out.push(`<a href="https://doi.org/${esc(c.doi)}" target="_blank" rel="noopener">Full text (DOI)</a>`);return out.join(' · ')}
+function pdfLink(id){const f=(D.pdf||{})[id];if(!f)return '';if(f.folder==='IN'&&D.onedrive_in)return `<a href="${esc(D.onedrive_in)}" target="_blank" rel="noopener" title="Opens the shared OneDrive folder. Look for: ${esc(f.name)}">PDF in OneDrive</a> <span class="tag">(${esc(f.name)})</span>`;if(f.folder==='OUT'&&D.onedrive_all)return `<a href="${esc(D.onedrive_all)}" target="_blank" rel="noopener" title="Opens the shared OneDrive folder; the PDF is in the subfolder OUT: ${esc(f.name)}">PDF in OneDrive</a> <span class="tag">(folder OUT: ${esc(f.name)})</span>`;return ''}
+function links(id){const c=D.cit[id]||{};const out=[];if(c.pmid)out.push(`<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(c.pmid)}/" target="_blank" rel="noopener">PubMed</a>`);if(c.doi)out.push(`<a href="https://doi.org/${esc(c.doi)}" target="_blank" rel="noopener">Publisher (DOI)</a>`);const pl=pdfLink(id);if(pl)out.push(pl);return out.join(' · ')}
 function citation(id){const c=D.cit[id]||{};let t=(c.title||'').trim();if(t&&!/[.?!]$/.test(t))t+='.';return `${esc(c.first_author||'')}${c.first_author?', et al.':''} ${esc(t)} <i>${esc(c.journal||'')}</i> ${esc(c.year||'')}.`}
 const pill=(v,cls)=>v?`<span class="pill ${esc(cls||v)}">${esc(v)}</span>`:'';
 function studyLink(id){return FOCUS[id]||ALL[id]?`<a href="#/study/${id}">${short(id)}</a> <span class="tag">${num(id)}</span>`:esc(id)}
@@ -123,7 +124,7 @@ function home(){
   <li><b>PICO questions:</b> for each question a one-page orientation summary, an evidence map (which outcomes, how many studies, how reliable) and all focus studies with their main features.</li>
   <li><b>Focus studies:</b> the ${D.focus.length} strongest primary studies (randomised trials, prospective studies, large cohorts, follow-up into adulthood). Each has a study page with the extracted results, the risk of bias and reading notes.</li>
   <li><b>All papers:</b> every assessed paper with its status (IN, reviews on the side, OUT) and the reason. Excluded papers can be brought back if you think they belong in.</li>
-  <li>Every paper links to PubMed and, where available, to the full text via its DOI. Full texts are not hosted here.</li></ul></div>
+  <li>Every paper links to PubMed, to the publisher via its DOI, and to its PDF in the shared OneDrive folder (read only). The link opens the folder; the file name shown in brackets starts with the paper number, so you can find it with the search box.</li></ul></div>
   <p class="note">Prepared with the help of an AI assistant (Claude). All extractions, ratings and summaries are proposals for the experts to check, not consensus statements. The methodology will be described in a separate paper.</p>`;
   return h;
 }
